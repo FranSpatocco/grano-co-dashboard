@@ -538,3 +538,14 @@ Qué: .env.example documenta todas las variables; .gitignore y .vercelignore
   excluyen .env*. ANTHROPIC_API_KEY y la cuenta de servicio de Firebase van
   solo en el servidor (nunca NEXT_PUBLIC_). firestore.rules solo permite
   lectura con sesión; aiSummaries/aiUsage solo los toca el servidor.
+
+[17/11/2026] DECISIÓN — Licencia MIT y revisión de secretos para publicar el repo
+Qué es: LICENSE MIT (2026, Franco Spatocco), sección "Licencia" en el README y
+  patrones de cuentas de servicio en .gitignore.
+Para qué lo usé: dejar el repo listo para compartirlo como open source.
+Por qué esto y no otra cosa: MIT es la más simple y permisiva; encaja con un
+  proyecto de portfolio.
+Lo que aprendí / problema que resolví: se revisó el código y todo el historial
+  de git: no hay claves reales (solo nombres de variables y .env.example con
+  valores vacíos). La config pública de Firebase no es secreta. No hace falta
+  rotar nada.

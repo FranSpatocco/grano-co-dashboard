@@ -47,3 +47,7 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 .firebase/
+
+# service accounts
+service-account*.json
+*-firebase-adminsdk-*.json

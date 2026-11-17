@@ -40,3 +40,7 @@ npm run build
 ```
 
 Variables opcionales en `.env.example` (IA y Firebase). Para cargar datos en Firestore: `npm run seed`.
+
+## Licencia
+
+Este proyecto está bajo la licencia [MIT](LICENSE). © 2026 Franco Spatocco.
