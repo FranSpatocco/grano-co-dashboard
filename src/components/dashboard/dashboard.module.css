@@ -134,6 +134,22 @@
   margin: 8px 0 0;
   color: var(--muted);
 }
+.hello .partialNote {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.demoNotice {
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: fit-content;
+  margin-inline: auto;
+}
 
 /* ---- KPIs ---- */
 .kpis {

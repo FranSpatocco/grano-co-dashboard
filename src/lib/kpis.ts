@@ -16,23 +16,29 @@ export interface Totals {
 export type Trend = "up" | "down" | "flat";
 
 /**
- * Suma un conjunto de días. Con `untilHour` (para comparar "hoy" contra el mismo
- * día de la semana pasada) solo cuenta las franjas horarias anteriores.
+ * Suma un conjunto de días. Con `untilHour` (para comparar un día en curso contra el
+ * mismo tramo horario del período anterior) solo cuenta las franjas horarias anteriores.
+ * Con `onlyLastDay` el corte se aplica solo al último día del conjunto (el que
+ * corresponde a "hoy" cuando el rango termina hoy); el resto cuenta completo.
  */
-export function totals(days: DailyStats[], untilHour?: number): Totals {
+export function totals(days: DailyStats[], untilHour?: number, onlyLastDay = false): Totals {
   const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c, 0])) as Record<Category, number>;
   const products: Record<string, number> = {};
   let sales = 0;
   let orders = 0;
 
-  for (const d of days) {
+  for (const [dayIndex, d] of days.entries()) {
+    const cut = untilHour !== undefined && (!onlyLastDay || dayIndex === days.length - 1) ? untilHour : undefined;
     // Proporción del día incluida en el corte, para escalar categorías y productos.
     let share = 1;
-    if (untilHour !== undefined) {
-      const idx = HOURS.findIndex((h) => h >= untilHour);
-      const upTo = idx === -1 ? HOURS.length : idx;
-      const partSales = d.hourSales.slice(0, upTo).reduce((a, b) => a + b, 0);
-      const partOrders = d.hourOrders.slice(0, upTo).reduce((a, b) => a + b, 0);
+    if (cut !== undefined) {
+      // Franjas completas hasta el corte, más la parte proporcional de la franja en curso
+      // (a las 14:30, la mitad de la franja de 14 a 15 h).
+      const full = Math.min(HOURS.length, Math.max(0, Math.floor(cut) - OPEN_HOUR));
+      const frac = full < HOURS.length ? Math.max(0, cut - Math.floor(cut)) : 0;
+      const upTo = (arr: number[]) => arr.slice(0, full).reduce((a, b) => a + b, 0) + (arr[full] ?? 0) * frac;
+      const partSales = upTo(d.hourSales);
+      const partOrders = Math.round(upTo(d.hourOrders));
       share = d.sales > 0 ? partSales / d.sales : 0;
       sales += partSales;
       orders += partOrders;

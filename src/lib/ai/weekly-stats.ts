@@ -4,6 +4,7 @@
 import { PRODUCT_BY_ID } from "../catalog";
 import type { DataSource } from "../data/source";
 import { categoryShares, pctChange, peakSlot, totals, weekdayHourMatrix } from "../kpis";
+import { stockDaysLeft } from "../stock";
 import { addDays, weekdayIndex, type DateRange } from "../period";
 
 export const DAYS_REQUIRED = 7;
@@ -114,7 +115,7 @@ export async function weeklyStats(source: DataSource, today: string): Promise<We
         onHand: s.onHand,
         unit: s.unit.es,
         unitEn: s.unit.en,
-        daysLeft: Math.round((s.onHand / s.dailyUse) * 10) / 10,
+        daysLeft: stockDaysLeft(s.onHand, s.dailyUse),
         belowMinimum: s.onHand < s.minimum,
       }))
       .sort((a, b) => a.daysLeft - b.daysLeft),

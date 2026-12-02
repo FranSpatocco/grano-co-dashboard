@@ -1,5 +1,5 @@
 // Carta de Grano & Co. Precios en pesos argentinos (ARS), valores de un café de
-// especialidad en Palermo: un café va de $2.500 a $4.000.
+// especialidad: un café va de $2.500 a $4.000.
 
 export const CATEGORIES = ["coffee", "pastry", "sandwich", "cold", "beans"] as const;
 export type Category = (typeof CATEGORIES)[number];
