@@ -4,6 +4,7 @@ import { WarnIcon } from "@/components/icons";
 import { useI18n } from "@/i18n";
 import { integer } from "@/lib/format";
 import type { StockItem } from "@/lib/schemas";
+import { stockDaysLeft } from "@/lib/stock";
 import styles from "./dashboard.module.css";
 
 /** Insumos por debajo del mínimo, del que se agota antes al que dura más. */
@@ -17,7 +18,7 @@ export function StockList({ items }: { items: StockItem[] }) {
   return (
     <ul className={styles.stockList}>
       {items.map((s) => {
-        const days = Math.max(1, Math.floor(s.onHand / s.dailyUse));
+        const days = stockDaysLeft(s.onHand, s.dailyUse);
         return (
           <li key={s.id} className={styles.stockItem}>
             <span className={styles.stockIcon}>

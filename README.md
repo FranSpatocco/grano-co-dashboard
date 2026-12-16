@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/FranSpatocco/grano-co-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/FranSpatocco/grano-co-dashboard/actions/workflows/ci.yml)
 
-Dashboard de una cafetería de especialidad **ficticia** de Palermo (proyecto de portfolio, datos simulados): ventas, productos, pedidos y stock en una sola pantalla, con un **resumen semanal generado con la API de Claude** que aparece como un ticket de café que se imprime.
+Dashboard de una cafetería de especialidad **ficticia** (proyecto de portfolio, datos simulados): ventas, productos, pedidos y stock en una sola pantalla, con un **resumen semanal generado con la API de Claude** que aparece como un ticket de café que se imprime.
 
 **En vivo:** https://grano-co-dashboard.vercel.app · **Caso de estudio:** https://franco-spatocco.vercel.app/es/projects/ai-dashboard
 

@@ -23,7 +23,8 @@ const STOCK_FOR_PRODUCT: Record<string, string> = {
 
 const pct = (n: number) => `${Math.round(n)}%`;
 const days = (n: number, lang: Lang) => {
-  const d = Math.max(1, Math.round(n));
+  const d = Math.max(0, Math.floor(n));
+  if (d < 1) return lang === "es" ? "menos de 1 día" : "less than 1 day";
   return lang === "es" ? `${d} ${d === 1 ? "día" : "días"}` : `${d} ${d === 1 ? "day" : "days"}`;
 };
 
