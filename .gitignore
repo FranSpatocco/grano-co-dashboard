@@ -51,3 +51,9 @@ firebase-debug.log
 # service accounts
 service-account*.json
 *-firebase-adminsdk-*.json
+
+# grano-api local
+grano-api/.venv/
+grano-api/.env
+*.db
+__pycache__/
