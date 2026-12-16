@@ -1,0 +1,29 @@
+# Desarrollo local: API + Postgres. Las claves se leen de tu .env (ver .env.example).
+# JWT_SECRET, ADMIN_PASSWORD_HASH (con cada '$' duplicado como '$$') y demás salen de .env.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: grano
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-grano_local}
+      POSTGRES_DB: grano
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grano"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://grano:${POSTGRES_PASSWORD:-grano_local}@db:5432/grano
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
