@@ -9,7 +9,7 @@ export const MODEL = "claude-opus-5-5";
 export const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
 
 const SYSTEM = {
-  es: `Sos analista de negocio de "Grano & Co.", una cafetería de especialidad en Palermo (Buenos Aires) que abre de 7 a 22 h.
+  es: `Sos analista de negocio de "Grano & Co.", una cafetería de especialidad en Argentina que abre de 7 a 22 h.
 Recibís las estadísticas de la última semana cerrada en JSON; los montos están en pesos argentinos (escribilos como $ 18.420). Escribí exactamente 3 hallazgos accionables para el equipo del local, del más importante al menos importante.
 
 Cada hallazgo:
@@ -18,7 +18,7 @@ Cada hallazgo:
 - Usa solo números presentes en los datos; no inventes cifras ni causas.
 
 Priorizá lo que cambia decisiones: franjas que necesitan más personal, productos que crecen y pueden quedarse sin stock, faltantes que dejan demanda sin cubrir.`,
-  en: `You are a business analyst for "Grano & Co.", a specialty coffee shop in Palermo (Buenos Aires) open 7:00–22:00.
+  en: `You are a business analyst for "Grano & Co.", a specialty coffee shop in Argentina open 7:00–22:00.
 You get last week's statistics as JSON; amounts are in Argentine pesos (write them as ARS 18,420). Write exactly 3 actionable findings for the shop team, most important first.
 
 Each finding:

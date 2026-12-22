@@ -1,0 +1,107 @@
+[16/11/2026] DECISIÓN — Aprendizaje guiado
+Qué es: Avanzar explicando la estructura y los conceptos antes de proponer ejercicios de código.
+Para qué lo usé: Guiar el aprendizaje de FastAPI en el proyecto Grano API.
+Por qué esto y no otra cosa: El usuario indicó que necesita entender qué es cada elemento antes de poder escribirlo.
+Lo que aprendí / problema que resolví: No alcanza con dar una consigna o un endpoint; primero hay que explicar método HTTP, ruta, función y respuesta JSON.
+
+[16/11/2026] PROBLEMA — Respuesta vacía en /productos
+Qué es: El navegador mostró [] aunque la función actual devuelve dos productos.
+Para qué lo usé: Diagnosticar por qué el resultado visible no coincide con el código de main.py.
+Por qué esto y no otra cosa: La lista del código tiene dos diccionarios; [] suele indicar que se consultó otra versión, ruta o proceso del servidor.
+Lo que aprendí / problema que resolví: Confirmar el archivo guardado, la URL completa y el proceso de FastAPI antes de cambiar una respuesta que ya está bien definida.
+
+[16/11/2026] CONCEPTO — Logs HTTP de FastAPI
+Qué es: El log muestra método, ruta y código HTTP, pero no el cuerpo JSON de la respuesta.
+Para qué lo usé: Interpretar los GET /productos con código 200 y el 404 de /favicon.ico durante la depuración.
+Por qué esto y no otra cosa: Los logs confirman que el endpoint respondió, pero hace falta mirar el cuerpo en el navegador o Swagger para confirmar los productos.
+Lo que aprendí / problema que resolví: Un 200 indica que la petición se atendió correctamente; el favicon 404 es independiente del endpoint de productos.
+
+[16/11/2026] PROBLEMA — Swagger devuelve lista vacía
+Qué es: GET /productos devuelve [] en Swagger, aunque main.py actualmente retorna dos productos.
+Para qué lo usé: Separar un problema de lógica de la función de un posible proceso o módulo distinto ejecutándose.
+Por qué esto y no otra cosa: Con el return actual, esa función no puede producir []; hay que comprobar qué módulo importa Python y qué devuelve la función en esa terminal.
+Lo que aprendí / problema que resolví: Un 200 solo confirma la respuesta HTTP; para localizar la discrepancia se compara el módulo importado con el archivo esperado.
+
+[16/11/2026] PROBLEMA — Decorador de ruta incompleto
+Qué es: En main.py quedó escrito @get("/productos") en vez de @app.get("/productos").
+Para qué lo usé: Corregir el registro de la ruta GET en la instancia FastAPI.
+Por qué esto y no otra cosa: La instancia FastAPI se llama app y su método get registra rutas GET; get no está definido por separado en el archivo.
+Lo que aprendí / problema que resolví: @get sin definición causaría un error al cargar la aplicación, no una lista vacía. El código actual usa el decorador correcto; la causa previa de [] todavía no se confirmó.
+
+[16/11/2026] CONCEPTO — Fin de una función en Python
+Qué es: Python delimita el cuerpo de una función por la indentación, sin palabra o símbolo de cierre.
+Para qué lo usé: Explicar por qué listar_productos termina al cerrar la lista y salir del bloque indentado.
+Por qué esto y no otra cosa: Es la sintaxis propia de Python; agregar llaves o una etiqueta de cierre sería incorrecto.
+Lo que aprendí / problema que resolví: El corchete ] cierra la lista; la función termina cuando la siguiente instrucción vuelve al nivel de indentación anterior o acaba el archivo.
+
+[16/11/2026] HERRAMIENTA — Servidor de desarrollo FastAPI
+Qué es: El comando fastapi dev main.py levanta la aplicación local para probarla durante el desarrollo.
+Para qué lo usé: Volver a iniciar el servidor y acceder al endpoint y a Swagger en el navegador.
+Por qué esto y no otra cosa: Es el flujo de desarrollo que ya usamos para este proyecto.
+Lo que aprendí / problema que resolví: El servidor corre mientras esa terminal permanece abierta; se detiene con Ctrl+C y se reinicia ejecutando el comando desde la carpeta del proyecto con el entorno virtual activo.
+
+[16/11/2026] PROBLEMA — Endpoint de productos verificado
+Qué es: GET /productos ya muestra correctamente los dos productos en el navegador.
+Para qué lo usé: Cerrar la primera práctica de FastAPI y conservar el estado para retomar el aprendizaje.
+Por qué esto y no otra cosa: La confirmación del usuario verifica la respuesta real del servidor después de reiniciarlo.
+Lo que aprendí / problema que resolví: Al retomar, explicar cada concepto y estructura antes de pedir código; Docker/PostgreSQL siguen pendientes porque Docker no está instalado.
+
+[18/11/2026] CONCEPTO — Próximo ejercicio: parámetro de ruta
+Qué es: Obtener un producto específico con una ruta como /productos/1 en vez de devolver toda la lista.
+Para qué lo usé: Retomar el aprendizaje guiado de FastAPI después de completar la primera práctica.
+Por qué esto y no otra cosa: El ejercicio introduce la lectura de una parte variable de la URL y permite diferenciar entre éxito y recurso inexistente.
+Lo que aprendí / problema que resolví: Antes de implementar se explica qué es un path parameter y cómo FastAPI lo convierte al tipo indicado.
+
+[18/11/2026] PROBLEMA — Función sin cuerpo
+Qué es: Python lanzó IndentationError porque obtener_producto termina en dos puntos y todavía no tiene instrucciones indentadas.
+Para qué lo usé: Diagnosticar el error al empezar el endpoint GET /productos/{producto_id}.
+Por qué esto y no otra cosa: En Python el cuerpo de una función empieza con una instrucción indentada; no se usan llaves para delimitarlo.
+Lo que aprendí / problema que resolví: Se agregó un return indentado que usa producto_id, y el usuario confirmó que la respuesta es correcta; el endpoint queda listo para probarse en /productos/1.
+
+[18/11/2026] CONCEPTO — Búsqueda de producto por ID
+Qué es: El siguiente paso es recorrer una lista de productos y devolver el que tenga el mismo id que producto_id.
+Para qué lo usé: Continuar el endpoint GET /productos/{producto_id} después de probar su parámetro.
+Por qué esto y no otra cosa: Practicar listas, diccionarios, for e if resuelve la búsqueda sin agregar todavía una base de datos.
+Lo que aprendí / problema que resolví: La respuesta actual funciona como prueba; la clave escrita como "id:" incluye dos puntos y conviene usar "id" en el diccionario JSON.
+
+[18/11/2026] CONCEPTO — Dos puntos en Python
+Qué es: El carácter : marca el inicio de un bloque indentado después de instrucciones como def, for, if y decoradores de rutas con parámetros.
+Para qué lo usé: Explicar el error de sintaxis en el for producto in productos que quedó sin dos puntos.
+Por qué esto y no otra cosa: Python usa la indentación para delimitar bloques; los dos puntos anuncian que las instrucciones siguientes pertenecen a ese bloque.
+Lo que aprendí / problema que resolví: En producto["id"] == producto_id, en cambio, el : separa la clave del valor dentro del diccionario.
+
+[18/11/2026] CONCEPTO — Búsqueda por ID verificada
+Qué es: El endpoint recorre productos, compara cada id y responde con el diccionario completo cuando hay coincidencia.
+Para qué lo usé: Verificar GET /productos/1 con los datos del café de especialidad.
+Por qué esto y no otra cosa: Devolver el diccionario encontrado expone sus campos id, nombre y precio como un objeto JSON.
+Lo que aprendí / problema que resolví: La respuesta {"id":1,"nombre":"Café de especialidad","precio":3200} confirma que la búsqueda funciona; queda manejar el caso de un ID inexistente con HTTP 404.
+
+[18/11/2026] PROBLEMA — Producto inexistente devuelve null
+Qué es: Si el for termina sin encontrar coincidencia, Python devuelve None implícitamente y FastAPI lo serializa como null.
+Para qué lo usé: Explicar el resultado de consultar un ID que no está en la lista.
+Por qué esto y no otra cosa: No hay ninguna instrucción return ni excepción después del bucle cuando no se encuentra el producto.
+Lo que aprendí / problema que resolví: Corresponde responder con HTTP 404 lanzando HTTPException(status_code=404, detail="Producto no encontrado").
+
+[18/11/2026] PROBLEMA — Indentación del 404 antes de la búsqueda
+Qué es: HTTPException quedó dentro del for y antes del if, mientras que if tiene una indentación mayor que la permitida.
+Para qué lo usé: Diagnosticar el IndentationError al agregar el caso de producto inexistente.
+Por qué esto y no otra cosa: La búsqueda debe ejecutarse dentro del for, y el 404 va después del for, alineado con él dentro de la función.
+Lo que aprendí / problema que resolví: El if lleva un nivel más de indentación que el for; return queda dentro del if y el raise de 404 después del bucle.
+
+[18/11/2026] HERRAMIENTA — Autoindentación en VS Code
+Qué es: El editor puede mantener la indentación al presionar Enter y reformatear el archivo con Format Document.
+Para qué lo usé: Ayudar a escribir correctamente los bloques anidados de Python.
+Por qué esto y no otra cosa: La autoindentación del editor evita ajustar cada línea manualmente, aunque sigue siendo útil reconocer los niveles de cada bloque.
+Lo que aprendí / problema que resolví: En VS Code se puede usar Shift+Alt+F para formatear el documento y activar Editor: Auto Indent en las preferencias.
+
+[15/12/2026] DECISIÓN — Reestructurar la API en paquete app/ y completarla
+Qué es: main.py pasó a ser un shim; la lógica vive en app/ (config, modelos, esquemas, routers) con auth JWT, stock, órdenes y estadísticas.
+Para qué lo usé: Dejar la API lista para el portfolio (CRUD completo, auth, tests, Docker, README ES/EN).
+Por qué esto y no otra cosa: JWT + bcrypt con cuentas en el entorno (sin tabla de usuarios) alcanza para 1-2 cuentas; Firebase ID token acoplaba la API al proyecto Firebase del dashboard.
+Lo que aprendí / problema que resolví: La migración baseline estaba vacía (productos se creó fuera de Alembic); ahora crea la tabla si falta y una base nueva migra desde cero. Test que compara migraciones contra modelos.
+
+[15/12/2026] STACK — pydantic-settings, PyJWT, bcrypt, slowapi, pytest
+Qué es: Configuración por entorno, tokens, hash de contraseñas, rate limiting y tests.
+Para qué lo usé: Seguridad y validación de la API.
+Por qué esto y no otra cosa: passlib está sin mantenimiento (se usa bcrypt directo); slowapi integra con FastAPI.
+Lo que aprendí / problema que resolví: El .env real (con credenciales de Neon) no se copia ni se versiona; hay .env.example. Pendiente manual: rotar el rol de Neon.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { WarnIcon } from "@/components/icons";
 import { useDailyStats, useOrders, useStats, useStock } from "@/hooks/useDashboardData";
 import { useI18n } from "@/i18n";
@@ -18,6 +18,13 @@ import { KpiCards } from "./KpiCards";
 import { SalesChart } from "./SalesChart";
 import { lowStock, StockList } from "./StockList";
 import { OrdersTable } from "./OrdersTable";
+
+/** 14.5 -> "14:30". */
+function clockText(hour: number): string {
+  const h = Math.floor(hour);
+  const m = Math.floor((hour - h) * 60);
+  return `${h}:${String(m).padStart(2, "0")}`;
+}
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -52,7 +59,13 @@ export function Dashboard() {
   const range = useMemo(() => rangeForPeriod(period, today, custom), [period, today, custom]);
   const days = dayCount(range);
   // El mapa de calor necesita al menos una semana para tener todos los días.
-  const heatRange = days >= 7 ? range : { from: addDays(today, -6), to: today };
+  // Hoy está incompleto: contarlo dejaría el día de la semana de hoy casi vacío. El mapa
+  // usa solo días cerrados y siempre cubre los 7 días de la semana.
+  const lastClosed = range.to >= today ? addDays(today, -1) : range.to;
+  const heatTo = days >= 7 ? lastClosed : addDays(today, -1);
+  const sevenBack = addDays(heatTo, -6);
+  const heatFrom = days >= 7 && range.from < sevenBack ? range.from : sevenBack;
+  const heatRange = { from: heatFrom, to: heatTo };
 
   const stats = useStats(range);
   const heat = useDailyStats(heatRange);
@@ -60,12 +73,21 @@ export function Dashboard() {
   const stock = useStock();
 
   const hour = localHour(now);
-  const greeting = hour < 12 ? t.hello.morning : hour < 20 ? t.hello.afternoon : t.hello.evening;
+  // El saludo se actualiza solo si el panel queda abierto mientras cambia la hora.
+  const [greetHour, setGreetHour] = useState(hour);
+  useEffect(() => {
+    const id = setInterval(() => setGreetHour(localHour(new Date())), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const greeting = greetHour >= 5 && greetHour < 12 ? t.hello.morning : greetHour >= 12 && greetHour < 20 ? t.hello.afternoon : t.hello.evening;
   const vsLabel = period === "today" ? t.hello.vsToday : period === "custom" ? t.hello.vsCustom : t.hello.vsRange(days);
 
   const current = stats.data ? totals(stats.data.current) : null;
-  // Hoy se compara contra el mismo día de la semana pasada hasta la misma hora.
-  const previous = stats.data ? totals(stats.data.previous, period === "today" ? hour : undefined) : null;
+  // Si el rango incluye hoy (día incompleto), el último día del período anterior se corta
+  // a la misma hora para comparar tramos iguales.
+  const partialToday = range.to === today;
+  const previous = stats.data ? totals(stats.data.previous, partialToday ? hour : undefined, true) : null;
+  const partialNote = partialToday ? t.hello.partialDay(clockText(hour)) : null;
 
   const dayLabel = (iso: string) => (days <= 14 ? `${t.weekdays[weekdayIndex(iso)]} ${Number(iso.slice(8))}` : shortDate(iso, t.locale));
   const rangeText = days === 1 ? shortDate(range.from, t.locale) : `${shortDate(range.from, t.locale)} – ${shortDate(range.to, t.locale)}`;
@@ -73,6 +95,9 @@ export function Dashboard() {
 
   return (
     <div className={styles.wrap}>
+      <p className={styles.demoNotice} role="note">
+        {t.header.demoNotice}
+      </p>
       <Header
         period={period}
         custom={custom}
@@ -91,6 +116,7 @@ export function Dashboard() {
           <p>
             {capitalize(longDate(today, t.locale))} · {vsLabel}
           </p>
+          {partialNote && <p className={styles.partialNote}>{partialNote}</p>}
         </div>
       </section>
 
@@ -129,7 +155,7 @@ export function Dashboard() {
             </div>
           </div>
           {stats.data ? (
-            <SalesChart current={stats.data.current} previous={stats.data.previous} hourly={days === 1} dayLabel={dayLabel} />
+            <SalesChart current={stats.data.current} previous={stats.data.previous} hourly={days === 1} nowHour={partialToday ? hour : undefined} dayLabel={dayLabel} />
           ) : (
             <Loading height={260} />
           )}

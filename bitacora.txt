@@ -549,3 +549,9 @@ Lo que aprendí / problema que resolví: se revisó el código y todo el histori
   de git: no hay claves reales (solo nombres de variables y .env.example con
   valores vacíos). La config pública de Firebase no es secreta. No hace falta
   rotar nada.
+
+[02/12/2026] DECISIÓN — Cinta "Demo con datos ficticios" en el panel
+Qué es: aviso visible arriba del dashboard y en el pie del login (demoNotice en Dashboard.tsx; textos en es.ts y en.ts).
+Para qué lo usé: que quien vea el panel en la web de Fides entienda que son datos de ejemplo.
+Por qué esto y no otra cosa: reemplaza la regla anterior de que la interfaz nunca dijera "demo"; el panel se muestra como proyecto propio/demo, no como caso de cliente.
+Lo que aprendí / problema que resolvió: se actualizó CLAUDE.md para que una sesión futura no la saque. Junto con esto se corrigieron las cifras con día incompleto, el saludo, el mapa de calor, el redondeo de stock y se quitó "Palermo".

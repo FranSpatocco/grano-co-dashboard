@@ -11,7 +11,7 @@ import styles from "./dashboard.module.css";
 
 interface Point {
   label: string;
-  current: number;
+  current: number | null;
   previous: number | null;
 }
 
@@ -20,16 +20,18 @@ interface Props {
   previous: DailyStats[];
   /** Un solo día: se grafica por hora. */
   hourly: boolean;
+  /** Hora actual (solo si el día está en curso): las franjas que todavía no pasaron no se dibujan. */
+  nowHour?: number;
   dayLabel: (iso: string) => string;
 }
 
-function buildPoints({ current, previous, hourly, dayLabel }: Props): Point[] {
+function buildPoints({ current, previous, hourly, dayLabel, nowHour }: Props): Point[] {
   if (hourly) {
     const cur = current[0];
     const prev = previous[0];
     return HOURS.map((h, i) => ({
       label: `${h} h`,
-      current: cur?.hourSales[i] ?? 0,
+      current: nowHour !== undefined && h > nowHour ? null : (cur?.hourSales[i] ?? 0),
       previous: prev ? prev.hourSales[i] : null,
     }));
   }
@@ -43,7 +45,7 @@ function buildPoints({ current, previous, hourly, dayLabel }: Props): Point[] {
 export function SalesChart(props: Props) {
   const t = useT();
   const points = buildPoints(props);
-  const bestIndex = points.reduce((best, p, i) => (p.current > points[best].current ? i : best), 0);
+  const bestIndex = points.reduce((best, p, i) => ((p.current ?? 0) > (points[best].current ?? 0) ? i : best), 0);
   const best = points[bestIndex];
   const compact = (v: number) => new Intl.NumberFormat(t.locale, { notation: "compact", maximumFractionDigits: 1 }).format(v);
 
@@ -63,7 +65,7 @@ export function SalesChart(props: Props) {
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={points} margin={{ top: 16, right: 12, bottom: 0, left: 0 }}>
             <title>{t.charts.salesTitle}</title>
-            <desc>{best ? t.charts.best(best.label, money(best.current, t.locale)) : ""}</desc>
+            <desc>{best ? t.charts.best(best.label, money(best.current ?? 0, t.locale)) : ""}</desc>
             <CartesianGrid stroke={COLORS.border} vertical={false} />
             <XAxis
               dataKey="label"
@@ -118,7 +120,7 @@ export function SalesChart(props: Props) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-      {best && <p className="sr-only">{t.charts.best(best.label, money(best.current, t.locale))}</p>}
+      {best && <p className="sr-only">{t.charts.best(best.label, money(best.current ?? 0, t.locale))}</p>}
       <details className="data">
         <summary>
           <TableIcon size={16} /> {t.charts.viewData}
@@ -140,7 +142,7 @@ export function SalesChart(props: Props) {
               {points.map((p) => (
                 <tr key={p.label}>
                   <th scope="row">{p.label}</th>
-                  <td className="num">{money(p.current, t.locale)}</td>
+                  <td className="num">{p.current === null ? "—" : money(p.current, t.locale)}</td>
                   <td className="num">{p.previous === null ? "—" : money(p.previous, t.locale)}</td>
                 </tr>
               ))}

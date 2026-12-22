@@ -22,7 +22,7 @@
 ## Qué es
 "Grano & Co." es un panel de gestión de una cafetería de especialidad que muestra ventas, productos y pedidos. Incluye un asistente con IA (API de Claude) que resume la semana con 3 hallazgos accionables.
 Es el **proyecto estrella del portfolio de Frontend Developer**. Lo van a ver recruiters, así que tiene que ser impecable en diseño, accesibilidad y código. Los datos son ficticios pero realistas y los montos van en **pesos argentinos (ARS)**, sin centavos: un café cuesta entre $2.500 y $4.000.
-- **La interfaz nunca dice "demo", "ficticio" ni nada que suene a prueba**: tiene que verse como un producto real (aplica también a nombres de clases CSS que terminan en el HTML).
+- **Aviso de demo (decisión del 2/12/2026, reemplaza la regla anterior):** el panel muestra una cinta "Demo con datos ficticios" arriba (`demoNotice` en `Dashboard.tsx`, textos en `es.ts` y `en.ts`) y la aclaración en el pie del login. Es intencional: no sacarla ni disimularla. Fuera de ese aviso, la interfaz tiene que verse como un producto real y no usar "demo", "ficticio" ni "prueba" en otros textos ni en nombres de clases CSS que terminen en el HTML.
 
 ## Stack y por qué
 | Pieza | Uso | Motivo |

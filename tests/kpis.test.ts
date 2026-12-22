@@ -35,6 +35,16 @@ describe("totals", () => {
     expect(t.products["flat-white"]).toBeCloseTo((40 * 2) / 15);
   });
 
+  it("con onlyLastDay el corte horario afecta solo al último día", () => {
+    const t = totals([day("2026-09-21", flat(100)), day("2026-09-22", flat(100))], 9, true);
+    expect(t.sales).toBe(1500 + 200); // día completo + franjas de 7 y 8 h
+  });
+
+  it("corta a mitad de franja de forma proporcional", () => {
+    const t = totals([day("2026-09-22", flat(100))], 9.5); // 7 y 8 h completas + mitad de la de 9 h
+    expect(t.sales).toBe(250);
+  });
+
   it("sin días devuelve ceros sin dividir por cero", () => {
     const t = totals([]);
     expect(t.avgTicket).toBe(0);
